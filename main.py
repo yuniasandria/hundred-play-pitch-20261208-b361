@@ -19,8 +19,11 @@ Why replay: Each week deals 3 new rules from a deck of 100, so the winning move 
 def main():
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "out"
     os.makedirs(output_dir, exist_ok=True)
-    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
+    target = os.path.join(output_dir, "entry.txt")
+    with open(target, "w", encoding="utf-8") as f:
         f.write(PITCH + "\n")
+    if os.path.getsize(target) == 0:
+        raise RuntimeError("entry.txt is empty")
     try:
         os.makedirs("/output", exist_ok=True)
         with open("/output/entry.txt", "w", encoding="utf-8") as f:
